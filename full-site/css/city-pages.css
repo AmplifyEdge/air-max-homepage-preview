@@ -1,0 +1,303 @@
+/* Air Max location pages — matches the approved homepage and Service Area hub */
+
+.loc-page { background: #fff; }
+.loc-page h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
+  line-height: 1.05;
+  color: var(--navy);
+  margin: 0 0 14px;
+}
+.loc-page h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  line-height: 1.1;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+.loc-page p { margin: 0 0 12px; }
+.loc-page a { color: var(--deep); }
+.loc-section-head { max-width: 760px; margin-bottom: 22px; }
+.loc-section-head p { font-size: 1.1rem; color: var(--muted); }
+
+/* Intro: copy + unique main photo + call card */
+.loc-intro { padding: clamp(40px, 5.5vw, 76px) 0 clamp(32px, 4vw, 56px); background: #fff; }
+.loc-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: center;
+}
+.loc-intro-copy .loc-sub {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  line-height: 1.15;
+  color: var(--deep);
+  margin: 0 0 14px;
+}
+.loc-intro-copy p { font-size: 1.12rem; max-width: 64ch; }
+.loc-intro-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.loc-intro-media { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.loc-photo {
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--ice);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: center;
+}
+.loc-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+.loc-photo.is-portrait img { width: auto; max-height: 520px; }
+.loc-call {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 22px;
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+}
+.loc-call p { margin: 0; color: #e7eef2; }
+.loc-call .loc-call-kicker {
+  color: #f3c3cb;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  margin-bottom: 2px;
+}
+.loc-call strong.loc-call-phone {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: #fff;
+}
+
+/* Quick facts chips */
+.loc-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 4px; padding: 0; list-style: none; }
+.loc-chips li {
+  background: var(--ice);
+  border: 1px solid rgba(0, 124, 186, 0.18);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* Card sections */
+.loc-cards-section { padding: clamp(40px, 5vw, 68px) 0; background: var(--paper); }
+.loc-cards-section.alt { background: #fff; }
+.loc-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.loc-card-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.loc-card-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.loc-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 20px 18px;
+  min-width: 0;
+}
+.loc-cards-section.alt .loc-card { background: var(--paper); }
+.loc-card-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+.loc-card p { margin: 0; color: var(--ink); }
+.loc-card p + p { margin-top: 8px; }
+.loc-related-grid a span[aria-hidden] { flex: 0 0 auto; }
+.loc-photo.is-small { background: var(--navy); }
+.loc-photo.is-small img { width: auto; max-width: 100%; }
+.loc-card ul { margin: 6px 0 0; padding-left: 20px; }
+.loc-after { margin-top: 18px; max-width: 80ch; color: var(--muted); }
+
+/* Text sections: two-column topic cards */
+.loc-topics { padding: clamp(40px, 5vw, 68px) 0; background: #fff; }
+.loc-topics.alt { background: var(--paper); }
+.loc-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.loc-topic {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(22px, 3vw, 32px);
+  background: var(--ice);
+  min-width: 0;
+}
+.loc-topics.alt .loc-topic { background: #fff; }
+.loc-topic.wide { grid-column: 1 / -1; }
+.loc-topic.navy { background: var(--navy); border-color: var(--navy); color: #fff; }
+.loc-topic.navy h2, .loc-topic.navy h3, .loc-topic.navy p, .loc-topic.navy li { color: #fff; }
+.loc-topic.navy a { color: #9fd4f2; }
+.loc-topic h2 { font-size: clamp(1.7rem, 2.8vw, 2.2rem); }
+.loc-topic ul, .loc-topic ol { margin: 8px 0 12px; padding-left: 22px; }
+.loc-topic li { margin-bottom: 6px; }
+.loc-topic li::marker { color: var(--red); font-weight: 700; }
+.loc-checks { list-style: none; padding-left: 0 !important; display: grid; gap: 8px; }
+.loc-checks li { position: relative; padding-left: 30px; margin: 0; }
+.loc-checks li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.loc-topic .loc-table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+.loc-topic table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+.loc-topic th, .loc-topic td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.loc-topic th { background: var(--navy); color: #fff; }
+.loc-topic td:first-child { font-weight: 700; color: var(--navy); white-space: nowrap; }
+
+/* Compact reviews */
+.loc-reviews { padding: clamp(40px, 5vw, 68px) 0; background: var(--navy); color: #fff; }
+.loc-reviews h2 { color: #fff; }
+.loc-reviews .loc-section-head p { color: #c9d8e1; }
+.loc-review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.loc-review {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.loc-review .review-stars { color: #f2b632; font-size: 1rem; letter-spacing: 0.08em; }
+.loc-review h3 { color: #fff; font-size: 1.35rem; margin: 0; }
+.loc-review p { color: #e7eef2; margin: 0; font-size: 1rem; }
+.loc-review .loc-review-name { font-weight: 700; color: #fff; margin-top: auto; padding-top: 6px; }
+.loc-reviews-more { margin-top: 20px; }
+.loc-reviews-more a { color: #fff; font-weight: 700; }
+
+/* FAQ */
+.loc-faq { padding: clamp(40px, 5vw, 68px) 0; background: #fff; }
+.loc-faq .inner-faq-list { max-width: 920px; }
+
+/* Related pages */
+.loc-related { padding: clamp(36px, 4.5vw, 60px) 0; background: var(--paper); }
+.loc-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.loc-related-grid a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid rgba(227, 25, 55, 0.28);
+  box-shadow: inset 3px 0 0 var(--red);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+  line-height: 1.25;
+}
+.loc-related-grid a:hover, .loc-related-grid a:focus-visible { background: #fff5f6; color: var(--red-dark); }
+
+/* Request band with the existing form */
+.loc-request { padding: clamp(40px, 5vw, 72px) 0; background: #fff; }
+.loc-request-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: clamp(22px, 4vw, 48px);
+  align-items: start;
+}
+.loc-request-copy p { font-size: 1.1rem; max-width: 60ch; }
+.loc-request-points { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 10px; }
+.loc-request-points li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-weight: 600;
+  color: var(--navy);
+}
+.loc-request-points li::before {
+  content: "";
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.loc-service-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding: 0; list-style: none; }
+.loc-service-links a {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+  background: var(--paper);
+}
+.loc-service-links a:hover { border-color: var(--red); color: var(--red-dark); }
+.loc-request .request-card { margin: 0; }
+
+@media (max-width: 980px) {
+  .loc-intro-grid, .loc-request-grid { grid-template-columns: 1fr; }
+  .loc-card-grid, .loc-card-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .loc-review-grid { grid-template-columns: 1fr; }
+  .loc-topic-grid { grid-template-columns: 1fr; }
+  .loc-intro-media { max-width: 620px; }
+}
+@media (max-width: 600px) {
+  .loc-card-grid, .loc-card-grid.cols-2, .loc-card-grid.cols-4 { grid-template-columns: 1fr; }
+  .loc-call { grid-template-columns: 1fr; }
+  .loc-topic td:first-child { white-space: normal; }
+  .loc-page h2 { font-size: 1.9rem; }
+}
+
+/* Mobile: keep text clear of the Vendasta chat launcher on the right edge */
+@media (max-width: 600px) {
+  .loc-page .wrap {
+    width: calc(100% - 32px);
+    padding-right: 62px;
+  }
+  .loc-page .loc-call { grid-template-columns: 1fr; }
+}
