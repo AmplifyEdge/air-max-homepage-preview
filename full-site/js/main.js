@@ -269,3 +269,31 @@
     })
     .catch(function () { showWeather(fallback, true); });
 })();
+
+/* On mobile, collapse the Vendasta greeting so only the chat launcher shows,
+   sitting above the sticky phone/schedule bar. Do not re-close after a visitor opens it. */
+(function () {
+  var mobile = window.matchMedia("(max-width: 980px)");
+  var collapsed = false;
+  function collapseLauncher() {
+    if (collapsed || !mobile.matches) return;
+    var iframe = document.querySelector('iframe[id^="webchat-floating-iframe"]');
+    if (!iframe) return;
+    var doc;
+    try { doc = iframe.contentDocument; } catch (err) { return; }
+    if (!doc) return;
+    var box = doc.querySelector("webchat-box");
+    var close = doc.querySelector("button.close-button");
+    if (!box || !close) return;
+    close.click();
+    collapsed = true;
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(collapseLauncher).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  var tries = 0;
+  var timer = setInterval(function () {
+    collapseLauncher();
+    if (collapsed || ++tries > 48) clearInterval(timer);
+  }, 250);
+})();
