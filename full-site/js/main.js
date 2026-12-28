@@ -270,30 +270,139 @@
     .catch(function () { showWeather(fallback, true); });
 })();
 
-/* On mobile, collapse the Vendasta greeting so only the chat launcher shows,
-   sitting above the sticky phone/schedule bar. Do not re-close after a visitor opens it. */
+/* Vendasta chat: start closed as a launcher.
+   The widget opens its panel on a first visit unless _webchat_view is already false.
+   Set that before the SDK reads cookies, and close the panel once if it still opens
+   before the visitor clicks the launcher. */
 (function () {
+  try {
+    document.cookie = "_webchat_view=false;path=/";
+  } catch (err) {}
+
+  var userOpened = false;
+  var closedAuto = false;
   var mobile = window.matchMedia("(max-width: 980px)");
-  var collapsed = false;
-  function collapseLauncher() {
-    if (collapsed || !mobile.matches) return;
-    var iframe = document.querySelector('iframe[id^="webchat-floating-iframe"]');
+
+  function iframeEl() {
+    return document.querySelector('iframe[id^="webchat-floating-iframe"]');
+  }
+
+  function frameDoc(iframe) {
+    try { return iframe.contentDocument; } catch (err) { return null; }
+  }
+
+  function bindLauncher(iframe) {
+    var doc = frameDoc(iframe);
+    if (!doc || iframe.__aaChatDoc === doc) return;
+    iframe.__aaChatDoc = doc;
+    function mark(e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('button[aria-label="Toggle web chat widget"], webchat-button')) {
+        userOpened = true;
+      }
+    }
+    doc.addEventListener("pointerdown", mark, true);
+    doc.addEventListener("click", mark, true);
+  }
+
+  function closeIfAutoOpened() {
+    var iframe = iframeEl();
     if (!iframe) return;
-    var doc;
-    try { doc = iframe.contentDocument; } catch (err) { return; }
+    bindLauncher(iframe);
+    if (userOpened || closedAuto) return;
+    var doc = frameDoc(iframe);
     if (!doc) return;
     var box = doc.querySelector("webchat-box");
     var close = doc.querySelector("button.close-button");
     if (!box || !close) return;
     close.click();
-    collapsed = true;
+    closedAuto = true;
   }
+
+  function textRects() {
+    var out = [];
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = walker.nextNode())) {
+      var t = (n.textContent || "").replace(/\s+/g, " ").trim();
+      if (!t) continue;
+      var el = n.parentElement;
+      if (!el || el.closest("iframe, script, style, .mobile-bar, .preview-bar")) continue;
+      var range = document.createRange();
+      range.selectNodeContents(n);
+      var rects = range.getClientRects();
+      for (var i = 0; i < rects.length; i++) {
+        var b = rects[i];
+        if (b.width < 2 || b.height < 2) continue;
+        if (b.bottom < 0 || b.top > window.innerHeight) continue;
+        out.push(b);
+      }
+    }
+    return out;
+  }
+
+  function fabRect(iframe, doc) {
+    var fab = doc.querySelector('button[aria-label="Toggle web chat widget"]');
+    if (!fab) return null;
+    var ir = iframe.getBoundingClientRect();
+    var fr = fab.getBoundingClientRect();
+    return { x: ir.x + fr.x, y: ir.y + fr.y, r: ir.x + fr.right, b: ir.y + fr.bottom };
+  }
+
+  function hits(fab, texts) {
+    for (var i = 0; i < texts.length; i++) {
+      var b = texts[i];
+      if (!(b.right < fab.x + 1 || b.left > fab.r - 1 || b.bottom < fab.y + 1 || b.top > fab.b - 1)) return true;
+    }
+    return false;
+  }
+
+  function placeMobileLauncher() {
+    if (!mobile.matches) return;
+    var iframe = iframeEl();
+    if (!iframe) return;
+    var doc = frameDoc(iframe);
+    if (!doc) return;
+    if (doc.querySelector("webchat-box")) return;
+    var bar = document.querySelector(".mobile-bar");
+    var barH = bar ? bar.getBoundingClientRect().height : 84;
+    var base = Math.round(barH + 8);
+    iframe.style.setProperty("bottom", base + "px", "important");
+    var fab = fabRect(iframe, doc);
+    if (!fab) return;
+    var texts = textRects();
+    if (!hits(fab, texts)) return;
+    var header = document.querySelector("header");
+    var minTop = header ? header.getBoundingClientRect().bottom + 8 : 72;
+    for (var bottom = base + 6; bottom <= window.innerHeight - 120; bottom += 6) {
+      iframe.style.setProperty("bottom", bottom + "px", "important");
+      fab = fabRect(iframe, doc);
+      if (!fab || fab.y < minTop) break;
+      if (!hits(fab, texts)) return;
+    }
+    iframe.style.setProperty("bottom", base + "px", "important");
+  }
+
+  function tick() {
+    closeIfAutoOpened();
+    placeMobileLauncher();
+  }
+
   if (window.MutationObserver) {
-    new MutationObserver(collapseLauncher).observe(document.documentElement, { childList: true, subtree: true });
+    new MutationObserver(tick).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  window.addEventListener("resize", placeMobileLauncher);
+  window.addEventListener("load", function () {
+    tick();
+    setTimeout(tick, 400);
+    setTimeout(tick, 1200);
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { setTimeout(tick, 50); });
   }
   var tries = 0;
   var timer = setInterval(function () {
-    collapseLauncher();
-    if (collapsed || ++tries > 48) clearInterval(timer);
+    tick();
+    if (++tries > 40) clearInterval(timer);
   }, 250);
 })();
